@@ -1,0 +1,51 @@
+# Visual Studio
+.vs/
+E_testConsole/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Build Results
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa]rtifacts/
+
+# Visual Studio Cache
+*.cache
+*.pdb
+*.mdb
+
+# NuGet
+packages/
+*.nupkg
+*.snupkg
+
+# Temporary Files
+*.tmp
+*.temp
+*.log
+*.bak
+*.old
+
+# SQL Server Database Files
+*.mdf
+*.ldf
+*.ndf
+
+# User-specific Settings
+*.userprefs
+
+# Environment / Secrets
+.env
+.env.*
+!.env.example
+
+# OS Files
+.DS_Store
+Thumbs.db
+Desktop.ini
