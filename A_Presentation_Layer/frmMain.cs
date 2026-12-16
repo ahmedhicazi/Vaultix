@@ -8,6 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Configuration;
+using A_Presentation_Layer.Accounts;
 namespace A_Presentation_Layer
 {
     public partial class frmMain : Form
@@ -194,6 +195,18 @@ namespace A_Presentation_Layer
             btnSettings.Image = SidebarImageList.Images[8];
         }
 
+        private void _LoadFormIntoPanel(Form frm)
+        {
+            PageContainerPanel.Controls.Clear();
+
+            frm.TopLevel = false;
+            frm.FormBorderStyle = FormBorderStyle.None;
+            frm.Dock = DockStyle.Fill;
+
+            PageContainerPanel.Controls.Add(frm);
+            frm.Show();
+        }
+
         private void frmMain_Load(object sender, EventArgs e)
         {
             _LoadSideBarImages();
@@ -206,6 +219,13 @@ namespace A_Presentation_Layer
             SidebarAnimationTimer.Start();
         }
 
-      
+        private void btnPasswords_Click(object sender, EventArgs e)
+        {
+            lblPageTitle.Text = "Accounts";
+           
+            frmAccountManager frm = new frmAccountManager();
+
+            _LoadFormIntoPanel(frm);
+        }
     }
 }

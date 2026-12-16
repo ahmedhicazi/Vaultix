@@ -232,6 +232,7 @@
             this.btnPasswords.TabIndex = 1;
             this.btnPasswords.Text = "Passwords";
             this.btnPasswords.TextOffset = new System.Drawing.Point(10, 0);
+            this.btnPasswords.Click += new System.EventHandler(this.btnPasswords_Click);
             // 
             // btnBankCards
             // 
