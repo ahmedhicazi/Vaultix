@@ -1,4 +1,5 @@
-﻿using System;
+﻿using A_Presentation_Layer.Properties;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -15,7 +16,7 @@ namespace A_Presentation_Layer.Accounts
         private void LoadTestData()
         {
             dgvAccounts.Rows.Add(
-                null,
+                Resources.WebsiteDefaultIcon,
                 "Google",
                 "ahmed@gmail.com",
                 "••••••••",
@@ -23,7 +24,7 @@ namespace A_Presentation_Layer.Accounts
             );
 
             dgvAccounts.Rows.Add(
-                null,
+                Resources.WebsiteDefaultIcon,
                 "GitHub",
                 "ahmed123",
                 "••••••••",
@@ -31,7 +32,7 @@ namespace A_Presentation_Layer.Accounts
             );
 
             dgvAccounts.Rows.Add(
-                null,
+                Resources.WebsiteDefaultIcon,
                 "Discord",
                 "ahmed01",
                 "••••••••",

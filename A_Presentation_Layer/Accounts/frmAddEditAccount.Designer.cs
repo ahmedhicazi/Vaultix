@@ -284,6 +284,7 @@
             this.ShowInTaskbar = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Add/Edit Account";
+            this.Load += new System.EventHandler(this.frmAddEditAccount_Load);
             this.pnlWebsiteSection.ResumeLayout(false);
             this.pnlAccount.ResumeLayout(false);
             this.ResumeLayout(false);

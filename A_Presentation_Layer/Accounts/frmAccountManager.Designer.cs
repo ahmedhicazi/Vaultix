@@ -250,11 +250,13 @@ namespace A_Presentation_Layer.Accounts
             // 
             // coIcon
             // 
-            this.coIcon.FillWeight = 28.71759F;
-            this.coIcon.HeaderText = "Icon";
+            this.coIcon.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
+            this.coIcon.Width = 55;
+            this.coIcon.HeaderText = "Ico";
             this.coIcon.MinimumWidth = 6;
             this.coIcon.Name = "coIcon";
             this.coIcon.ReadOnly = true;
+            this.coIcon.ImageLayout = DataGridViewImageCellLayout.Zoom;
             // 
             // coWebsite
             // 

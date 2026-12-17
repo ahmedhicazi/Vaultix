@@ -31,12 +31,13 @@
             this.lblTitle = new System.Windows.Forms.Label();
             this.lblSubtitle = new System.Windows.Forms.Label();
             this.pnlWebsite = new System.Windows.Forms.Panel();
-            this.txtWebsiteName = new Guna.UI2.WinForms.Guna2TextBox();
-            this.txtWebsiteURL = new Guna.UI2.WinForms.Guna2TextBox();
-            this.picWebsiteIcon = new Guna.UI2.WinForms.Guna2PictureBox();
             this.btnChooseIcon = new Guna.UI2.WinForms.Guna2Button();
+            this.picWebsiteIcon = new Guna.UI2.WinForms.Guna2PictureBox();
+            this.txtWebsiteURL = new Guna.UI2.WinForms.Guna2TextBox();
+            this.txtWebsiteName = new Guna.UI2.WinForms.Guna2TextBox();
             this.btnCancel = new Guna.UI2.WinForms.Guna2Button();
             this.btnSave = new Guna.UI2.WinForms.Guna2Button();
+            this.openFileDialog1 = new System.Windows.Forms.OpenFileDialog();
             this.pnlWebsite.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picWebsiteIcon)).BeginInit();
             this.SuspendLayout();
@@ -75,29 +76,36 @@
             this.pnlWebsite.Size = new System.Drawing.Size(480, 280);
             this.pnlWebsite.TabIndex = 2;
             // 
-            // txtWebsiteName
+            // btnChooseIcon
             // 
-            this.txtWebsiteName.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(51)))), ((int)(((byte)(77)))));
-            this.txtWebsiteName.BorderRadius = 8;
-            this.txtWebsiteName.Cursor = System.Windows.Forms.Cursors.IBeam;
-            this.txtWebsiteName.DefaultText = "";
-            this.txtWebsiteName.DisabledState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(208)))), ((int)(((byte)(208)))), ((int)(((byte)(208)))));
-            this.txtWebsiteName.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(226)))), ((int)(((byte)(226)))));
-            this.txtWebsiteName.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
-            this.txtWebsiteName.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
-            this.txtWebsiteName.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(27)))), ((int)(((byte)(48)))));
-            this.txtWebsiteName.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(102)))), ((int)(((byte)(241)))));
-            this.txtWebsiteName.Font = new System.Drawing.Font("Segoe UI Semibold", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtWebsiteName.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
-            this.txtWebsiteName.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(71)))), ((int)(((byte)(85)))), ((int)(((byte)(105)))));
-            this.txtWebsiteName.Location = new System.Drawing.Point(20, 25);
-            this.txtWebsiteName.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.txtWebsiteName.Name = "txtWebsiteName";
-            this.txtWebsiteName.PlaceholderForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
-            this.txtWebsiteName.PlaceholderText = "Website name (e.g. Google)";
-            this.txtWebsiteName.SelectedText = "";
-            this.txtWebsiteName.Size = new System.Drawing.Size(440, 42);
-            this.txtWebsiteName.TabIndex = 1;
+            this.btnChooseIcon.BorderRadius = 8;
+            this.btnChooseIcon.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
+            this.btnChooseIcon.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
+            this.btnChooseIcon.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
+            this.btnChooseIcon.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
+            this.btnChooseIcon.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(35)))), ((int)(((byte)(69)))));
+            this.btnChooseIcon.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnChooseIcon.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(165)))), ((int)(((byte)(180)))), ((int)(((byte)(252)))));
+            this.btnChooseIcon.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(47)))), ((int)(((byte)(91)))));
+            this.btnChooseIcon.Location = new System.Drawing.Point(105, 180);
+            this.btnChooseIcon.Name = "btnChooseIcon";
+            this.btnChooseIcon.Size = new System.Drawing.Size(130, 38);
+            this.btnChooseIcon.TabIndex = 4;
+            this.btnChooseIcon.Text = "Choose Icon";
+            this.btnChooseIcon.Click += new System.EventHandler(this.btnChooseIcon_Click);
+            // 
+            // picWebsiteIcon
+            // 
+            this.picWebsiteIcon.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(27)))), ((int)(((byte)(48)))));
+            this.picWebsiteIcon.BorderRadius = 8;
+            this.picWebsiteIcon.Image = global::A_Presentation_Layer.Properties.Resources.WebsiteDefaultIcon;
+            this.picWebsiteIcon.ImageRotate = 0F;
+            this.picWebsiteIcon.Location = new System.Drawing.Point(20, 165);
+            this.picWebsiteIcon.Name = "picWebsiteIcon";
+            this.picWebsiteIcon.Size = new System.Drawing.Size(65, 65);
+            this.picWebsiteIcon.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.picWebsiteIcon.TabIndex = 3;
+            this.picWebsiteIcon.TabStop = false;
             // 
             // txtWebsiteURL
             // 
@@ -123,34 +131,29 @@
             this.txtWebsiteURL.Size = new System.Drawing.Size(440, 42);
             this.txtWebsiteURL.TabIndex = 2;
             // 
-            // picWebsiteIcon
+            // txtWebsiteName
             // 
-            this.picWebsiteIcon.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(27)))), ((int)(((byte)(48)))));
-            this.picWebsiteIcon.BorderRadius = 8;
-            this.picWebsiteIcon.ImageRotate = 0F;
-            this.picWebsiteIcon.Location = new System.Drawing.Point(20, 165);
-            this.picWebsiteIcon.Name = "picWebsiteIcon";
-            this.picWebsiteIcon.Size = new System.Drawing.Size(65, 65);
-            this.picWebsiteIcon.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.picWebsiteIcon.TabIndex = 3;
-            this.picWebsiteIcon.TabStop = false;
-            // 
-            // btnChooseIcon
-            // 
-            this.btnChooseIcon.BorderRadius = 8;
-            this.btnChooseIcon.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnChooseIcon.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnChooseIcon.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnChooseIcon.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnChooseIcon.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(35)))), ((int)(((byte)(69)))));
-            this.btnChooseIcon.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnChooseIcon.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(165)))), ((int)(((byte)(180)))), ((int)(((byte)(252)))));
-            this.btnChooseIcon.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(47)))), ((int)(((byte)(91)))));
-            this.btnChooseIcon.Location = new System.Drawing.Point(105, 180);
-            this.btnChooseIcon.Name = "btnChooseIcon";
-            this.btnChooseIcon.Size = new System.Drawing.Size(130, 38);
-            this.btnChooseIcon.TabIndex = 4;
-            this.btnChooseIcon.Text = "Choose Icon";
+            this.txtWebsiteName.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(51)))), ((int)(((byte)(77)))));
+            this.txtWebsiteName.BorderRadius = 8;
+            this.txtWebsiteName.Cursor = System.Windows.Forms.Cursors.IBeam;
+            this.txtWebsiteName.DefaultText = "";
+            this.txtWebsiteName.DisabledState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(208)))), ((int)(((byte)(208)))), ((int)(((byte)(208)))));
+            this.txtWebsiteName.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(226)))), ((int)(((byte)(226)))));
+            this.txtWebsiteName.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
+            this.txtWebsiteName.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
+            this.txtWebsiteName.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(27)))), ((int)(((byte)(48)))));
+            this.txtWebsiteName.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(102)))), ((int)(((byte)(241)))));
+            this.txtWebsiteName.Font = new System.Drawing.Font("Segoe UI Semibold", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtWebsiteName.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
+            this.txtWebsiteName.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(71)))), ((int)(((byte)(85)))), ((int)(((byte)(105)))));
+            this.txtWebsiteName.Location = new System.Drawing.Point(20, 25);
+            this.txtWebsiteName.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.txtWebsiteName.Name = "txtWebsiteName";
+            this.txtWebsiteName.PlaceholderForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
+            this.txtWebsiteName.PlaceholderText = "Website name (e.g. Google)";
+            this.txtWebsiteName.SelectedText = "";
+            this.txtWebsiteName.Size = new System.Drawing.Size(440, 42);
+            this.txtWebsiteName.TabIndex = 1;
             // 
             // btnCancel
             // 
@@ -169,6 +172,7 @@
             this.btnCancel.Size = new System.Drawing.Size(115, 42);
             this.btnCancel.TabIndex = 6;
             this.btnCancel.Text = "Cancel";
+            this.btnCancel.Click += new System.EventHandler(this.btnCancel_Click);
             // 
             // btnSave
             // 
@@ -188,6 +192,11 @@
             this.btnSave.Size = new System.Drawing.Size(145, 42);
             this.btnSave.TabIndex = 7;
             this.btnSave.Text = "Save Website";
+            this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
+            // 
+            // openFileDialog1
+            // 
+            this.openFileDialog1.FileName = "openFileDialog1";
             // 
             // frmAddWebsite
             // 
@@ -208,6 +217,7 @@
             this.ShowInTaskbar = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Add Website";
+            this.Load += new System.EventHandler(this.frmAddWebsite_Load);
             this.pnlWebsite.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.picWebsiteIcon)).EndInit();
             this.ResumeLayout(false);
@@ -226,5 +236,6 @@
         private Guna.UI2.WinForms.Guna2PictureBox picWebsiteIcon;
         private Guna.UI2.WinForms.Guna2Button btnCancel;
         private Guna.UI2.WinForms.Guna2Button btnSave;
+        private System.Windows.Forms.OpenFileDialog openFileDialog1;
     }
 }

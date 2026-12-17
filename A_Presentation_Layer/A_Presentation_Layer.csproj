@@ -96,6 +96,7 @@
     <Compile Include="Accounts\frmAddEditAccount.Designer.cs">
       <DependentUpon>frmAddEditAccount.cs</DependentUpon>
     </Compile>
+    <Compile Include="clsUtil.cs" />
     <Compile Include="frmMain.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -191,6 +192,9 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\Futuristic Purple Password Vault.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\WebsiteDefaultIcon.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
