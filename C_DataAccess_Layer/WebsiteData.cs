@@ -1,10 +1,6 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace C_DataAccess_Layer
 {
@@ -194,14 +190,10 @@ namespace C_DataAccess_Layer
 
                         using (SqlDataReader reader = cmd.ExecuteReader())
                         {
-                            if (reader.HasRows)
-                            {
-                                DataTable dt = new DataTable();
-                                dt.Load(reader);
-                                return dt;
-                            }
-                            else
-                                return null;
+                            DataTable dt = new DataTable();
+                            dt.Load(reader);
+                            return dt;
+                         
                         }
                     }
                     catch
@@ -211,10 +203,6 @@ namespace C_DataAccess_Layer
                 }
             }
         }
-
-
-
-        //   public static bool UpdateWebsite(string WebsiteName, string URL, string IconPath)
 
     }
 }
