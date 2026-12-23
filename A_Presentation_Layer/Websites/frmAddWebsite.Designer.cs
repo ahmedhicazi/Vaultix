@@ -109,6 +109,7 @@
             // 
             // txtWebsiteURL
             // 
+            this.txtWebsiteURL.AutoValidate = System.Windows.Forms.AutoValidate.EnableAllowFocusChange;
             this.txtWebsiteURL.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(51)))), ((int)(((byte)(77)))));
             this.txtWebsiteURL.BorderRadius = 8;
             this.txtWebsiteURL.Cursor = System.Windows.Forms.Cursors.IBeam;
@@ -124,15 +125,18 @@
             this.txtWebsiteURL.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(71)))), ((int)(((byte)(85)))), ((int)(((byte)(105)))));
             this.txtWebsiteURL.Location = new System.Drawing.Point(20, 90);
             this.txtWebsiteURL.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.txtWebsiteURL.MaxLength = 2048;
             this.txtWebsiteURL.Name = "txtWebsiteURL";
             this.txtWebsiteURL.PlaceholderForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
             this.txtWebsiteURL.PlaceholderText = "Website URL (e.g. https://google.com)";
             this.txtWebsiteURL.SelectedText = "";
             this.txtWebsiteURL.Size = new System.Drawing.Size(440, 42);
             this.txtWebsiteURL.TabIndex = 2;
+            this.txtWebsiteURL.Validating += new System.ComponentModel.CancelEventHandler(this.txtWebsiteURL_Validating);
             // 
             // txtWebsiteName
             // 
+            this.txtWebsiteName.AutoValidate = System.Windows.Forms.AutoValidate.EnableAllowFocusChange;
             this.txtWebsiteName.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(51)))), ((int)(((byte)(77)))));
             this.txtWebsiteName.BorderRadius = 8;
             this.txtWebsiteName.Cursor = System.Windows.Forms.Cursors.IBeam;
@@ -148,12 +152,14 @@
             this.txtWebsiteName.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(71)))), ((int)(((byte)(85)))), ((int)(((byte)(105)))));
             this.txtWebsiteName.Location = new System.Drawing.Point(20, 25);
             this.txtWebsiteName.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.txtWebsiteName.MaxLength = 200;
             this.txtWebsiteName.Name = "txtWebsiteName";
             this.txtWebsiteName.PlaceholderForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
             this.txtWebsiteName.PlaceholderText = "Website name (e.g. Google)";
             this.txtWebsiteName.SelectedText = "";
             this.txtWebsiteName.Size = new System.Drawing.Size(440, 42);
             this.txtWebsiteName.TabIndex = 1;
+            this.txtWebsiteName.Validating += new System.ComponentModel.CancelEventHandler(this.txtWebsiteName_Validating);
             // 
             // btnCancel
             // 

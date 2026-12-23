@@ -1,4 +1,5 @@
 ﻿using A_Presentation_Layer.Properties;
+using B_Business_Layer;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -8,36 +9,43 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-
+using System.IO;
 namespace A_Presentation_Layer.Accounts
 {
     public partial class frmAccountManager : Form
     {
         private void LoadTestData()
         {
-            dgvAccounts.Rows.Add(
-                Resources.WebsiteDefaultIcon,
-                "Google",
-                "ahmed@gmail.com",
-                "••••••••",
-                "Show"
-            );
+            DataTable dt = Account.GetAllAccountsByUserID(GlobalData.CurrentUser.UserID);
 
-            dgvAccounts.Rows.Add(
-                Resources.WebsiteDefaultIcon,
-                "GitHub",
-                "ahmed123",
-                "••••••••",
-                "Show"
-            );
+            coUsername.DataPropertyName = "AccountUsername";
+            coWebsite.DataPropertyName = "WebsiteName";
 
-            dgvAccounts.Rows.Add(
-                Resources.WebsiteDefaultIcon,
-                "Discord",
-                "ahmed01",
-                "••••••••",
-                "Show"
-            );
+            dt.Columns.Add("Password", typeof(string));
+            dt.Columns.Add("Icon", typeof(Image));
+
+            foreach (DataRow row in dt.Rows)
+            {
+                row["Password"] = "••••••••";
+
+                string iconPath = row["IconPath"]?.ToString();
+
+                if (!string.IsNullOrEmpty(iconPath) && File.Exists(iconPath))
+                {
+                    using (Image img = Image.FromFile(iconPath))
+                    {
+                        row["Icon"] = new Bitmap(img);
+                    }
+                }
+                else
+                {
+                    row["Icon"] = Resources.WebsiteDefaultIcon;
+                }
+            }
+
+            coIcon.DataPropertyName = "Icon";
+
+            dgvAccounts.DataSource = dt;
         }
         public frmAccountManager()
         {

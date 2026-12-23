@@ -98,7 +98,7 @@
             this.cmbWebsite.FocusedColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(102)))), ((int)(((byte)(241)))));
             this.cmbWebsite.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(102)))), ((int)(((byte)(241)))));
             this.cmbWebsite.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.cmbWebsite.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(68)))), ((int)(((byte)(88)))), ((int)(((byte)(112)))));
+            this.cmbWebsite.ForeColor = System.Drawing.Color.White;
             this.cmbWebsite.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(71)))), ((int)(((byte)(85)))), ((int)(((byte)(105)))));
             this.cmbWebsite.ItemHeight = 35;
             this.cmbWebsite.Location = new System.Drawing.Point(20, 45);
@@ -138,6 +138,7 @@
             this.btnCancel.Size = new System.Drawing.Size(115, 42);
             this.btnCancel.TabIndex = 4;
             this.btnCancel.Text = "Cancel";
+            this.btnCancel.Click += new System.EventHandler(this.btnCancel_Click);
             // 
             // btnSave
             // 
@@ -157,6 +158,7 @@
             this.btnSave.Size = new System.Drawing.Size(145, 42);
             this.btnSave.TabIndex = 5;
             this.btnSave.Text = "Save Account";
+            this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
             // 
             // txtNotes
             // 

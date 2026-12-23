@@ -96,14 +96,15 @@
     <Compile Include="Accounts\frmAddEditAccount.Designer.cs">
       <DependentUpon>frmAddEditAccount.cs</DependentUpon>
     </Compile>
-    <Compile Include="clsUtil.cs" />
+    <Compile Include="GlobalClasses\clsUtil.cs" />
     <Compile Include="frmMain.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmMain.Designer.cs">
       <DependentUpon>frmMain.cs</DependentUpon>
     </Compile>
-    <Compile Include="GlobalData.cs" />
+    <Compile Include="GlobalClasses\clsValidate.cs" />
+    <Compile Include="GlobalClasses\GlobalData.cs" />
     <Compile Include="Login\frmSignUp.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -196,5 +197,6 @@
   <ItemGroup>
     <None Include="Resources\WebsiteDefaultIcon.png" />
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

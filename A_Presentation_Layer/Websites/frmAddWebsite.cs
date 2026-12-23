@@ -1,4 +1,5 @@
-﻿using A_Presentation_Layer.Properties;
+﻿using A_Presentation_Layer.GlobalClasses;
+using A_Presentation_Layer.Properties;
 using B_Business_Layer;
 using System;
 using System.Drawing;
@@ -6,13 +7,34 @@ using System.Windows.Forms;
 
 namespace A_Presentation_Layer.Websites
 {
+
     public partial class frmAddWebsite : Form
     {
+        public class WebsiteEventArgs : EventArgs
+        {
+            public int WebsiteID { get; }
+
+            public string URL { get; }
+
+            public WebsiteEventArgs(int websiteID, string URL)
+            {
+                this.WebsiteID = websiteID;
+                this.URL = URL;
+            }
+        }
+
+        public event EventHandler<WebsiteEventArgs> WebsiteCreated;
+
+        protected virtual void OnWebsiteCreated(WebsiteEventArgs e)
+        {
+            if (_Mode == enMode.Update) return;
+            WebsiteCreated?.Invoke(this, e);
+        }
 
         private int _WebsiteID = -1;
 
         private Website _Website;
-        private enum enMode { AddNew =0, Update = 1 }
+        private enum enMode { AddNew = 0, Update = 1 }
 
         private enMode _Mode = enMode.AddNew;
 
@@ -96,14 +118,20 @@ namespace A_Presentation_Layer.Websites
 
         private void Save()
         {
-            
+            if (!this.ValidateChildren())
+            {
+                MessageBox.Show("Some Feilds are Invalid!","Validation Error",MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
             _Website.WebsiteName = txtWebsiteName.Text;
             _Website.URL = txtWebsiteURL.Text;
             _UpdateIcon();
-           
-            if(_Website.Save())
+
+            if (_Website.Save())
             {
-                MessageBox.Show("Website Saved Successfully!","Message",MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Website Saved Successfully!", "Message", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                OnWebsiteCreated(new WebsiteEventArgs(_Website.WebsiteID, _Website.URL));
                 _Mode = enMode.Update;
                 _TitleInUpdateMode();
             }
@@ -161,5 +189,16 @@ namespace A_Presentation_Layer.Websites
         {
             _LoadWebsiteData();
         }
+
+        private void txtWebsiteName_Validating(object sender, System.ComponentModel.CancelEventArgs e)
+        {
+            e.Cancel = !clsValidate.IsValidText(txtWebsiteName.Text);            
+        }
+
+        private void txtWebsiteURL_Validating(object sender, System.ComponentModel.CancelEventArgs e)
+        {
+            e.Cancel = !clsValidate.IsValidURL(txtWebsiteURL.Text);         
+        }
+
     }
 }

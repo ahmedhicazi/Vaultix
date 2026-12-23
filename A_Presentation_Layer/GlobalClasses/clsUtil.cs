@@ -20,7 +20,7 @@ namespace A_Presentation_Layer
 
         public static string GenerateGUID()
         {
-            return Guid.NewGuid().ToString();
+            return Guid.NewGuid().ToString().Replace("-", "");
         }
 
         public static bool CreateDirectoryIfDoesNotExist(string path)

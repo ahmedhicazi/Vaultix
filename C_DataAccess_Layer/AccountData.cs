@@ -73,7 +73,7 @@ namespace C_DataAccess_Layer
                       VALUES (@UserID,@WebsiteID,@AccountUsername,@EncryptedPassword,@PasswordNonce,@PasswordAuthTag,@Notes);
                      SELECT SCOPE_IDENTITY();";
 
-                using(SqlCommand cmd = new SqlCommand(query, conn))
+                using(SqlCommand cmd = new SqlCommand(query, conn)) 
                 {
                     cmd.Parameters.AddWithValue("@UserID", UserID);
                     cmd.Parameters.AddWithValue("@AccountUsername", AccountUsername);
