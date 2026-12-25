@@ -1,4 +1,5 @@
-﻿using A_Presentation_Layer.Websites;
+﻿using A_Presentation_Layer.GlobalClasses;
+using A_Presentation_Layer.Websites;
 using B_Business_Layer;
 using System;
 using System.Collections.Generic;
@@ -15,6 +16,19 @@ namespace A_Presentation_Layer.Accounts
 {
     public partial class frmAddEditAccount : Form
     {
+        public delegate void AccountCreated(int accountID);
+
+        public event AccountCreated OnAccountCreated;
+
+        protected virtual void RaiseAccountCreatedEvent(int accountID)
+        {
+            if(_Mode == enMode.AddNew)
+            {
+                OnAccountCreated?.Invoke(accountID);
+            }
+        }
+
+
         private static DataTable _dtWebsites =_GetWebistes();
 
         private int _AccontID = -1;
@@ -77,7 +91,7 @@ namespace A_Presentation_Layer.Accounts
         private void _FillData()
         {
             txtUsername.Text = _Account.AccountUsername;
-            txtPassword.Text = "$$$$$$$$$$$$$$$$$";
+            txtPassword.Text = _Account.GetPassword();
             txtNotes.Text = !string.IsNullOrEmpty(_Account.Notes) ? _Account.Notes : string.Empty;
 
             cmbWebsite.SelectedValue = _Account.WebsiteID;
@@ -85,6 +99,18 @@ namespace A_Presentation_Layer.Accounts
 
         private void Save()
         {
+            if(!clsValidate.IsValidText(txtUsername.Text))
+            {
+                MessageBox.Show("Username is required!","Wrong",MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            if(clsValidate.IsNullOrEmptyAndHasWhitespace(txtPassword.Text))
+            {
+                MessageBox.Show("Password is required mustn't to be empty or has whitespces!", "Wrong", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+          
             _Account.UserID=GlobalData.CurrentUser.UserID;
             _Account.AccountUsername = txtUsername.Text;
             _Account.WebsiteID = ((int?)cmbWebsite.SelectedValue != -1) ? (int?)cmbWebsite.SelectedValue : null;
@@ -96,9 +122,11 @@ namespace A_Presentation_Layer.Accounts
 
                 if (_Account.Save())
                 {
+                    RaiseAccountCreatedEvent(_Account.AccountID);
                     _Mode = enMode.Update;
                     this.Text = "Update";
-                    MessageBox.Show("Account Saved Successfully", "Message", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show($"Account Saved Successfully with Id = {_Account.AccountID}", "Message", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
                 }
                 else
                 {
@@ -143,6 +171,39 @@ namespace A_Presentation_Layer.Accounts
         private void btnCancel_Click(object sender, EventArgs e)
         {
             Close();
+        }
+
+        private void chkShowPassword_CheckedChanged(object sender, EventArgs e)
+        {
+            txtPassword.UseSystemPasswordChar = !chkShowPassword.Checked;
+        }
+
+
+        private void txtUsername_KeyDown(object sender, KeyEventArgs e)
+        {
+            if(e.KeyCode == Keys.Enter)
+            {
+                e.SuppressKeyPress = true;
+                txtPassword.Focus();
+            }
+        }
+
+        private void txtPassword_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                e.SuppressKeyPress = true;
+                txtNotes.Focus();
+            }
+        }
+
+        private void txtNotes_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                e.SuppressKeyPress = true;
+                btnSave.PerformClick();
+            }
         }
     }
 }

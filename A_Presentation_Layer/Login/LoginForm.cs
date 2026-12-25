@@ -16,6 +16,8 @@ namespace A_Presentation_Layer.Login
         public LoginForm()
         {
             InitializeComponent();
+            txtUsername.Text = Properties.Settings.Default.username;
+            txtPassword.Text = Properties.Settings.Default.password;
         }
 
         public void PrintUsernameAndPasswordOnScreen(string username, string password)

@@ -1,4 +1,5 @@
-﻿using System.Drawing;
+﻿using System;
+using System.Drawing;
 using System.Windows.Forms;
 
 namespace A_Presentation_Layer.Accounts
@@ -33,6 +34,10 @@ namespace A_Presentation_Layer.Accounts
         {
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
             this.plActions = new System.Windows.Forms.Panel();
             this.txtSearchAccountUsername = new Guna.UI2.WinForms.Guna2TextBox();
             this.btnAddAccount = new Guna.UI2.WinForms.Guna2Button();
@@ -41,9 +46,17 @@ namespace A_Presentation_Layer.Accounts
             this.coWebsite = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.coUsername = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.coPassword = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.coShowPassword = new System.Windows.Forms.DataGridViewButtonColumn();
+            this.guna2ContextMenuStrip1 = new Guna.UI2.WinForms.Guna2ContextMenuStrip();
+            this.editToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripMenuItem1 = new System.Windows.Forms.ToolStripSeparator();
+            this.copyUsernameToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.copyPasswordToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.openWebsiteToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripMenuItem2 = new System.Windows.Forms.ToolStripSeparator();
+            this.deleteToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.plActions.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvAccounts)).BeginInit();
+            this.guna2ContextMenuStrip1.SuspendLayout();
             this.SuspendLayout();
             // 
             // plActions
@@ -104,162 +117,75 @@ namespace A_Presentation_Layer.Accounts
             // 
             // dgvAccounts
             // 
-            // General
             this.dgvAccounts.AllowUserToAddRows = false;
             this.dgvAccounts.AllowUserToDeleteRows = false;
-            this.dgvAccounts.AllowUserToResizeRows = false;
             this.dgvAccounts.AllowUserToResizeColumns = false;
-
-            this.dgvAccounts.AutoGenerateColumns = false;
-            this.dgvAccounts.AutoSizeColumnsMode =
-                DataGridViewAutoSizeColumnsMode.Fill;
-
-            this.dgvAccounts.BackgroundColor =
-                Color.FromArgb(8, 13, 32);
-
-            this.dgvAccounts.BorderStyle = BorderStyle.None;
-            this.dgvAccounts.CellBorderStyle =
-                DataGridViewCellBorderStyle.SingleHorizontal;
-
-            this.dgvAccounts.ColumnHeadersBorderStyle =
-                DataGridViewHeaderBorderStyle.None;
-
+            this.dgvAccounts.AllowUserToResizeRows = false;
+            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(21)))), ((int)(((byte)(40)))));
+            dataGridViewCellStyle1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(232)))), ((int)(((byte)(240)))));
+            this.dgvAccounts.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+            this.dgvAccounts.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dgvAccounts.BackgroundColor = System.Drawing.Color.FromArgb(((int)(((byte)(8)))), ((int)(((byte)(13)))), ((int)(((byte)(32)))));
+            this.dgvAccounts.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.dgvAccounts.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal;
+            this.dgvAccounts.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
+            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(21)))), ((int)(((byte)(40)))));
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Segoe UI Semibold", 9.5F);
+            dataGridViewCellStyle2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(165)))), ((int)(((byte)(180)))), ((int)(((byte)(252)))));
+            dataGridViewCellStyle2.Padding = new System.Windows.Forms.Padding(12, 0, 5, 0);
+            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(21)))), ((int)(((byte)(40)))));
+            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvAccounts.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            this.dgvAccounts.ColumnHeadersHeight = 48;
+            this.dgvAccounts.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            this.dgvAccounts.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.coIcon,
+            this.coWebsite,
+            this.coUsername,
+            this.coPassword});
+            this.dgvAccounts.ContextMenuStrip = this.guna2ContextMenuStrip1;
+            dataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle6.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(27)))), ((int)(((byte)(48)))));
+            dataGridViewCellStyle6.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            dataGridViewCellStyle6.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(232)))), ((int)(((byte)(240)))));
+            dataGridViewCellStyle6.Padding = new System.Windows.Forms.Padding(12, 0, 8, 0);
+            dataGridViewCellStyle6.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(43)))), ((int)(((byte)(80)))));
+            dataGridViewCellStyle6.SelectionForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle6.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgvAccounts.DefaultCellStyle = dataGridViewCellStyle6;
+            this.dgvAccounts.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dgvAccounts.EnableHeadersVisualStyles = false;
-            this.dgvAccounts.GridColor =
-                Color.FromArgb(30, 41, 59);
-
+            this.dgvAccounts.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
+            this.dgvAccounts.Location = new System.Drawing.Point(0, 65);
             this.dgvAccounts.MultiSelect = false;
+            this.dgvAccounts.Name = "dgvAccounts";
             this.dgvAccounts.ReadOnly = true;
             this.dgvAccounts.RowHeadersVisible = false;
-
-            this.dgvAccounts.SelectionMode =
-                DataGridViewSelectionMode.FullRowSelect;
-
-            this.dgvAccounts.ScrollBars = ScrollBars.Vertical;
-
-
-            // Header Style
-            this.dgvAccounts.ColumnHeadersHeight = 48;
-
-            this.dgvAccounts.ColumnHeadersHeightSizeMode =
-                DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-
-            this.dgvAccounts.ColumnHeadersDefaultCellStyle.BackColor =
-                Color.FromArgb(13, 21, 40);
-
-            this.dgvAccounts.ColumnHeadersDefaultCellStyle.ForeColor =
-                Color.FromArgb(165, 180, 252);
-
-            this.dgvAccounts.ColumnHeadersDefaultCellStyle.Font =
-                new Font("Segoe UI Semibold", 9.5F);
-
-            this.dgvAccounts.ColumnHeadersDefaultCellStyle.Alignment =
-                DataGridViewContentAlignment.MiddleLeft;
-
-            this.dgvAccounts.ColumnHeadersDefaultCellStyle.Padding =
-                new Padding(12, 0, 5, 0);
-
-            this.dgvAccounts.ColumnHeadersDefaultCellStyle.SelectionBackColor =
-                Color.FromArgb(13, 21, 40);
-
-
-            // Default Cell Style
-            this.dgvAccounts.DefaultCellStyle.BackColor =
-                Color.FromArgb(17, 27, 48);
-
-            this.dgvAccounts.DefaultCellStyle.ForeColor =
-                Color.FromArgb(226, 232, 240);
-
-            this.dgvAccounts.DefaultCellStyle.Font =
-                new Font("Segoe UI", 9.5F);
-
-            this.dgvAccounts.DefaultCellStyle.Alignment =
-                DataGridViewContentAlignment.MiddleLeft;
-
-            this.dgvAccounts.DefaultCellStyle.Padding =
-                new Padding(12, 0, 8, 0);
-
-            this.dgvAccounts.DefaultCellStyle.SelectionBackColor =
-                Color.FromArgb(37, 43, 80);
-
-            this.dgvAccounts.DefaultCellStyle.SelectionForeColor =
-                Color.White;
-
-            this.dgvAccounts.DefaultCellStyle.WrapMode =
-                DataGridViewTriState.False;
-
-
-            // Alternating Rows
-            this.dgvAccounts.AlternatingRowsDefaultCellStyle.BackColor =
-                Color.FromArgb(13, 21, 40);
-
-            this.dgvAccounts.AlternatingRowsDefaultCellStyle.ForeColor =
-                Color.FromArgb(226, 232, 240);
-
-
-            // Row Settings
+            this.dgvAccounts.RowHeadersWidth = 51;
             this.dgvAccounts.RowTemplate.Height = 58;
-
-            this.dgvAccounts.RowTemplate.Resizable =
-                DataGridViewTriState.False;
-
-
-            // Columns
-            this.dgvAccounts.Columns.AddRange(
-                new DataGridViewColumn[]
-                {
-        this.coIcon,
-        this.coWebsite,
-        this.coUsername,
-        this.coPassword,
-        this.coShowPassword
-                });
-
-
-            // Column Alignment
-            this.coIcon.DefaultCellStyle.Alignment =
-                DataGridViewContentAlignment.MiddleCenter;
-
-            this.coWebsite.DefaultCellStyle.Alignment =
-                DataGridViewContentAlignment.MiddleLeft;
-
-            this.coUsername.DefaultCellStyle.Alignment =
-                DataGridViewContentAlignment.MiddleLeft;
-
-            this.coPassword.DefaultCellStyle.Alignment =
-                DataGridViewContentAlignment.MiddleLeft;
-
-            this.coShowPassword.DefaultCellStyle.Alignment =
-                DataGridViewContentAlignment.MiddleCenter;
-
-
-            // Column Widths
-            this.coIcon.FillWeight = 9;
-            this.coWebsite.FillWeight = 24;
-            this.coUsername.FillWeight = 27;
-            this.coPassword.FillWeight = 25;
-            this.coShowPassword.FillWeight = 15;
-
-
-            // Other
-            this.dgvAccounts.Dock = DockStyle.Fill;
-            this.dgvAccounts.Location = new Point(0, 65);
-            this.dgvAccounts.Name = "dgvAccounts";
-            this.dgvAccounts.Size = new Size(967, 500);
+            this.dgvAccounts.RowTemplate.Resizable = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgvAccounts.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
+            this.dgvAccounts.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgvAccounts.Size = new System.Drawing.Size(967, 500);
             this.dgvAccounts.TabIndex = 1;
             // 
             // coIcon
             // 
-            this.coIcon.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
-            this.coIcon.Width = 55;
+            this.coIcon.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
+            this.coIcon.FillWeight = 9F;
             this.coIcon.HeaderText = "Ico";
+            this.coIcon.ImageLayout = System.Windows.Forms.DataGridViewImageCellLayout.Zoom;
             this.coIcon.MinimumWidth = 6;
             this.coIcon.Name = "coIcon";
             this.coIcon.ReadOnly = true;
-            this.coIcon.ImageLayout = DataGridViewImageCellLayout.Zoom;
+            this.coIcon.Width = 55;
             // 
             // coWebsite
             // 
+            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            this.coWebsite.DefaultCellStyle = dataGridViewCellStyle3;
             this.coWebsite.FillWeight = 152.5142F;
             this.coWebsite.HeaderText = "Website";
             this.coWebsite.MinimumWidth = 6;
@@ -268,6 +194,8 @@ namespace A_Presentation_Layer.Accounts
             // 
             // coUsername
             // 
+            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            this.coUsername.DefaultCellStyle = dataGridViewCellStyle4;
             this.coUsername.FillWeight = 185.32F;
             this.coUsername.HeaderText = "Username";
             this.coUsername.MinimumWidth = 6;
@@ -276,19 +204,102 @@ namespace A_Presentation_Layer.Accounts
             // 
             // coPassword
             // 
+            dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            this.coPassword.DefaultCellStyle = dataGridViewCellStyle5;
             this.coPassword.FillWeight = 66.6032F;
             this.coPassword.HeaderText = "Password";
             this.coPassword.MinimumWidth = 6;
             this.coPassword.Name = "coPassword";
             this.coPassword.ReadOnly = true;
             // 
-            // coShowPassword
+            // guna2ContextMenuStrip1
             // 
-            this.coShowPassword.FillWeight = 66.84492F;
-            this.coShowPassword.HeaderText = "Show";
-            this.coShowPassword.MinimumWidth = 6;
-            this.coShowPassword.Name = "coShowPassword";
-            this.coShowPassword.ReadOnly = true;
+            this.guna2ContextMenuStrip1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(21)))), ((int)(((byte)(40)))));
+            this.guna2ContextMenuStrip1.ImageScalingSize = new System.Drawing.Size(20, 20);
+            this.guna2ContextMenuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.editToolStripMenuItem,
+            this.toolStripMenuItem1,
+            this.copyUsernameToolStripMenuItem,
+            this.copyPasswordToolStripMenuItem,
+            this.openWebsiteToolStripMenuItem,
+            this.toolStripMenuItem2,
+            this.deleteToolStripMenuItem});
+            this.guna2ContextMenuStrip1.Name = "guna2ContextMenuStrip1";
+            this.guna2ContextMenuStrip1.RenderStyle.ArrowColor = System.Drawing.Color.FromArgb(((int)(((byte)(148)))), ((int)(((byte)(163)))), ((int)(((byte)(184)))));
+            this.guna2ContextMenuStrip1.RenderStyle.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(55)))), ((int)(((byte)(75)))));
+            this.guna2ContextMenuStrip1.RenderStyle.ColorTable = null;
+            this.guna2ContextMenuStrip1.RenderStyle.RoundedEdges = false;
+            this.guna2ContextMenuStrip1.RenderStyle.SelectionArrowColor = System.Drawing.Color.White;
+            this.guna2ContextMenuStrip1.RenderStyle.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(102)))), ((int)(((byte)(241)))));
+            this.guna2ContextMenuStrip1.RenderStyle.SelectionForeColor = System.Drawing.Color.White;
+            this.guna2ContextMenuStrip1.RenderStyle.SeparatorColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(55)))), ((int)(((byte)(75)))));
+            this.guna2ContextMenuStrip1.RenderStyle.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit;
+            this.guna2ContextMenuStrip1.ShowItemToolTips = false;
+            this.guna2ContextMenuStrip1.Size = new System.Drawing.Size(215, 224);
+            // 
+            // editToolStripMenuItem
+            // 
+            this.editToolStripMenuItem.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(232)))), ((int)(((byte)(240)))));
+            this.editToolStripMenuItem.Image = global::A_Presentation_Layer.Properties.Resources.pencil;
+            this.editToolStripMenuItem.Name = "editToolStripMenuItem";
+            this.editToolStripMenuItem.Padding = new System.Windows.Forms.Padding(10, 6, 10, 6);
+            this.editToolStripMenuItem.ShowShortcutKeys = false;
+            this.editToolStripMenuItem.Size = new System.Drawing.Size(234, 36);
+            this.editToolStripMenuItem.Text = " Edit";
+            this.editToolStripMenuItem.Click += new System.EventHandler(this.editToolStripMenuItem_Click);
+            // 
+            // toolStripMenuItem1
+            // 
+            this.toolStripMenuItem1.Name = "toolStripMenuItem1";
+            this.toolStripMenuItem1.Size = new System.Drawing.Size(211, 6);
+            this.toolStripMenuItem1.Visible = false;
+            // 
+            // copyUsernameToolStripMenuItem
+            // 
+            this.copyUsernameToolStripMenuItem.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(232)))), ((int)(((byte)(240)))));
+            this.copyUsernameToolStripMenuItem.Image = global::A_Presentation_Layer.Properties.Resources.copy;
+            this.copyUsernameToolStripMenuItem.Name = "copyUsernameToolStripMenuItem";
+            this.copyUsernameToolStripMenuItem.Padding = new System.Windows.Forms.Padding(10, 6, 10, 6);
+            this.copyUsernameToolStripMenuItem.ShowShortcutKeys = false;
+            this.copyUsernameToolStripMenuItem.Size = new System.Drawing.Size(234, 36);
+            this.copyUsernameToolStripMenuItem.Text = " Copy Username";
+            // 
+            // copyPasswordToolStripMenuItem
+            // 
+            this.copyPasswordToolStripMenuItem.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(232)))), ((int)(((byte)(240)))));
+            this.copyPasswordToolStripMenuItem.Image = global::A_Presentation_Layer.Properties.Resources.key_round;
+            this.copyPasswordToolStripMenuItem.Name = "copyPasswordToolStripMenuItem";
+            this.copyPasswordToolStripMenuItem.Padding = new System.Windows.Forms.Padding(10, 6, 10, 6);
+            this.copyPasswordToolStripMenuItem.ShowShortcutKeys = false;
+            this.copyPasswordToolStripMenuItem.Size = new System.Drawing.Size(234, 36);
+            this.copyPasswordToolStripMenuItem.Text = " Copy Password";
+            // 
+            // openWebsiteToolStripMenuItem
+            // 
+            this.openWebsiteToolStripMenuItem.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(232)))), ((int)(((byte)(240)))));
+            this.openWebsiteToolStripMenuItem.Image = global::A_Presentation_Layer.Properties.Resources.external_link;
+            this.openWebsiteToolStripMenuItem.Name = "openWebsiteToolStripMenuItem";
+            this.openWebsiteToolStripMenuItem.Padding = new System.Windows.Forms.Padding(10, 6, 10, 6);
+            this.openWebsiteToolStripMenuItem.ShowShortcutKeys = false;
+            this.openWebsiteToolStripMenuItem.Size = new System.Drawing.Size(234, 36);
+            this.openWebsiteToolStripMenuItem.Text = " Open Website";
+            // 
+            // toolStripMenuItem2
+            // 
+            this.toolStripMenuItem2.Name = "toolStripMenuItem2";
+            this.toolStripMenuItem2.Size = new System.Drawing.Size(211, 6);
+            this.toolStripMenuItem2.Visible = false;
+            // 
+            // deleteToolStripMenuItem
+            // 
+            this.deleteToolStripMenuItem.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(239)))), ((int)(((byte)(68)))), ((int)(((byte)(68)))));
+            this.deleteToolStripMenuItem.Image = global::A_Presentation_Layer.Properties.Resources.trash;
+            this.deleteToolStripMenuItem.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.deleteToolStripMenuItem.Name = "deleteToolStripMenuItem";
+            this.deleteToolStripMenuItem.Padding = new System.Windows.Forms.Padding(10, 6, 10, 6);
+            this.deleteToolStripMenuItem.ShowShortcutKeys = false;
+            this.deleteToolStripMenuItem.Size = new System.Drawing.Size(234, 36);
+            this.deleteToolStripMenuItem.Text = " Delete";
             // 
             // frmAccountManager
             // 
@@ -302,6 +313,7 @@ namespace A_Presentation_Layer.Accounts
             this.Load += new System.EventHandler(this.frmAccountManager_Load);
             this.plActions.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dgvAccounts)).EndInit();
+            this.guna2ContextMenuStrip1.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -311,11 +323,18 @@ namespace A_Presentation_Layer.Accounts
         private System.Windows.Forms.Panel plActions;
         private Guna.UI2.WinForms.Guna2Button btnAddAccount;
         private Guna.UI2.WinForms.Guna2TextBox txtSearchAccountUsername;
-        private System.Windows.Forms.DataGridView dgvAccounts;
-        private System.Windows.Forms.DataGridViewImageColumn coIcon;
-        private System.Windows.Forms.DataGridViewTextBoxColumn coWebsite;
-        private System.Windows.Forms.DataGridViewTextBoxColumn coUsername;
-        private System.Windows.Forms.DataGridViewTextBoxColumn coPassword;
-        private System.Windows.Forms.DataGridViewButtonColumn coShowPassword;
+        private DataGridViewImageColumn coIcon;
+        private DataGridViewTextBoxColumn coWebsite;
+        private DataGridViewTextBoxColumn coUsername;
+        private DataGridViewTextBoxColumn coPassword;
+        private DataGridView dgvAccounts;
+        private ToolStripMenuItem editToolStripMenuItem;
+        private ToolStripSeparator toolStripMenuItem1;
+        private ToolStripMenuItem copyUsernameToolStripMenuItem;
+        private ToolStripMenuItem copyPasswordToolStripMenuItem;
+        private ToolStripMenuItem openWebsiteToolStripMenuItem;
+        private ToolStripSeparator toolStripMenuItem2;
+        private ToolStripMenuItem deleteToolStripMenuItem;
+        private Guna.UI2.WinForms.Guna2ContextMenuStrip guna2ContextMenuStrip1;
     }
 }

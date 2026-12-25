@@ -197,7 +197,7 @@ namespace A_Presentation_Layer.Websites
 
         private void txtWebsiteURL_Validating(object sender, System.ComponentModel.CancelEventArgs e)
         {
-            e.Cancel = !clsValidate.IsValidURL(txtWebsiteURL.Text);         
+            e.Cancel = clsValidate.IsNullOrEmptyAndHasWhitespace(txtWebsiteURL.Text);         
         }
 
     }

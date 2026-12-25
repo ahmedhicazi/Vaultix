@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
 
@@ -216,6 +215,31 @@ namespace C_DataAccess_Layer
             }
         }
 
+        public static bool DeleteAccount(int AccountID,int UserID)
+        {
+            int rowAffected = 0;
 
+            using(SqlConnection conn = new SqlConnection(DataAccessSettings.connectionString))
+            {
+                string query = @"DELETE FROM Accounts WHERE AccountID = @AccountID AND UserID = @UserID";
+
+                using(SqlCommand cmd =new SqlCommand(query,conn))
+                {
+                    cmd.Parameters.AddWithValue("@AccountID", AccountID);
+                    cmd.Parameters.AddWithValue("@UserID", UserID);
+
+                    try
+                    {
+                        conn.Open();
+                        rowAffected = cmd.ExecuteNonQuery();
+                        return rowAffected > 0;
+                    }
+                    catch
+                    {
+                        return false;
+                    }
+                }
+            }
+        }
     }
 }

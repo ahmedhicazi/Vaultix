@@ -104,7 +104,8 @@
             this.cmbWebsite.Location = new System.Drawing.Point(20, 45);
             this.cmbWebsite.Name = "cmbWebsite";
             this.cmbWebsite.Size = new System.Drawing.Size(350, 41);
-            this.cmbWebsite.TabIndex = 0;
+            this.cmbWebsite.TabIndex = 5;
+            this.cmbWebsite.TabStop = false;
             // 
             // pnlAccount
             // 
@@ -156,7 +157,7 @@
             this.btnSave.Name = "btnSave";
             this.btnSave.PressedColor = System.Drawing.Color.FromArgb(((int)(((byte)(67)))), ((int)(((byte)(56)))), ((int)(((byte)(202)))));
             this.btnSave.Size = new System.Drawing.Size(145, 42);
-            this.btnSave.TabIndex = 5;
+            this.btnSave.TabIndex = 3;
             this.btnSave.Text = "Save Account";
             this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
             // 
@@ -183,7 +184,8 @@
             this.txtNotes.PlaceholderText = "Additional notes (optional)";
             this.txtNotes.SelectedText = "";
             this.txtNotes.Size = new System.Drawing.Size(480, 100);
-            this.txtNotes.TabIndex = 8;
+            this.txtNotes.TabIndex = 2;
+            this.txtNotes.KeyDown += new System.Windows.Forms.KeyEventHandler(this.txtNotes_KeyDown);
             // 
             // chkShowPassword
             // 
@@ -197,15 +199,18 @@
             this.chkShowPassword.Name = "chkShowPassword";
             this.chkShowPassword.Size = new System.Drawing.Size(200, 30);
             this.chkShowPassword.TabIndex = 7;
+            this.chkShowPassword.TabStop = false;
             this.chkShowPassword.Text = "Show Password";
             this.chkShowPassword.UncheckedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
             this.chkShowPassword.UncheckedState.BorderRadius = 0;
             this.chkShowPassword.UncheckedState.BorderThickness = 0;
             this.chkShowPassword.UncheckedState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
             this.chkShowPassword.UseVisualStyleBackColor = false;
+            this.chkShowPassword.CheckedChanged += new System.EventHandler(this.chkShowPassword_CheckedChanged);
             // 
             // txtPassword
             // 
+            this.txtPassword.AutoValidate = System.Windows.Forms.AutoValidate.EnableAllowFocusChange;
             this.txtPassword.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(51)))), ((int)(((byte)(77)))));
             this.txtPassword.BorderRadius = 8;
             this.txtPassword.Cursor = System.Windows.Forms.Cursors.IBeam;
@@ -228,9 +233,11 @@
             this.txtPassword.Size = new System.Drawing.Size(475, 48);
             this.txtPassword.TabIndex = 1;
             this.txtPassword.UseSystemPasswordChar = true;
+            this.txtPassword.KeyDown += new System.Windows.Forms.KeyEventHandler(this.txtPassword_KeyDown);
             // 
             // txtUsername
             // 
+            this.txtUsername.AutoValidate = System.Windows.Forms.AutoValidate.EnableAllowFocusChange;
             this.txtUsername.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(51)))), ((int)(((byte)(77)))));
             this.txtUsername.BorderRadius = 8;
             this.txtUsername.Cursor = System.Windows.Forms.Cursors.IBeam;
@@ -252,6 +259,7 @@
             this.txtUsername.SelectedText = "";
             this.txtUsername.Size = new System.Drawing.Size(475, 48);
             this.txtUsername.TabIndex = 0;
+            this.txtUsername.KeyDown += new System.Windows.Forms.KeyEventHandler(this.txtUsername_KeyDown);
             // 
             // lblAccountSection
             // 
@@ -284,7 +292,7 @@
             this.Name = "frmAddEditAccount";
             this.ShowIcon = false;
             this.ShowInTaskbar = false;
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Add/Edit Account";
             this.Load += new System.EventHandler(this.frmAddEditAccount_Load);
             this.pnlWebsiteSection.ResumeLayout(false);

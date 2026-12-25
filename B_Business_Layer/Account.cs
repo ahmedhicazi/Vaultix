@@ -1,11 +1,7 @@
 ﻿using C_DataAccess_Layer;
-using Org.BouncyCastle.Operators.Utilities;
 using System;
-using System.Collections.Generic;
 using System.Data;
-using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
 
 namespace B_Business_Layer
 {
@@ -19,6 +15,8 @@ namespace B_Business_Layer
         public int UserID { get; set; }
 
         public int? WebsiteID { get; set; }
+
+        public Website WebsiteInfo { get; }
 
         private string _Password = string.Empty;
 
@@ -94,6 +92,7 @@ namespace B_Business_Layer
             this.AccountID = AccountID;
             this.UserID = UserID;
             this.WebsiteID = WebsiteID;
+            this.WebsiteInfo = (WebsiteID != null) ? Website.Find(WebsiteID.Value) : null;
             this.AccountUsername= AccountUsername;
             this.EncryptedPassword = EncryptedPassword;
             this.PasswordNonce = PasswordNonce;
@@ -125,7 +124,11 @@ namespace B_Business_Layer
             return null;
         }
 
-      
+        public static bool DeleteAccount(int AccountID,int UserID)
+        {
+            return AccountData.DeleteAccount(AccountID, UserID);
+        }
+
         public static DataTable GetAllAccountsByUserID(int UserID)
         {
             return AccountData.GetAllAccountsByUserID(UserID);
@@ -157,6 +160,21 @@ namespace B_Business_Layer
             return (this.AccountID != -1);
         }
 
+        private bool _UpdatePassword()
+        {
+
+            if (_IsPasswordChanged)
+            {
+                _EncryptPassword();
+                bool isUpdated = AccountData.UpdateAccountPassword(this.AccountID, this.UserID, this.EncryptedPassword,
+                    this.PasswordNonce, this.PasswordAuthTag);
+                if(isUpdated)
+                    _IsPasswordChanged = false;
+                return isUpdated;
+            }
+            return true;
+        }
+
         private bool _Update()
         {
             if (!_UpdatePassword())
@@ -185,21 +203,6 @@ namespace B_Business_Layer
                     return false;
             }
 
-        }
-
-        private bool _UpdatePassword()
-        {
-
-            if (_IsPasswordChanged)
-            {
-                _EncryptPassword();
-                bool isUpdated = AccountData.UpdateAccountPassword(this.AccountID, this.UserID, this.EncryptedPassword,
-                    this.PasswordNonce, this.PasswordAuthTag);
-                if(isUpdated)
-                    _IsPasswordChanged = false;
-                return isUpdated;
-            }
-            return true;
         }
 
         public string GetPassword()

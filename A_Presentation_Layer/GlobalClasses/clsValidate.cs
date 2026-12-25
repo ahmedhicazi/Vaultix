@@ -13,9 +13,11 @@ namespace A_Presentation_Layer.GlobalClasses
             return !string.IsNullOrEmpty(txt);
         }
 
-        public static bool IsValidURL(string URL)
+        public static bool IsNullOrEmptyAndHasWhitespace(string text)
         {
-            return IsValidText(URL) && !URL.Contains(" ");
+            return string.IsNullOrEmpty(text) || text.Contains(" ");
         }
+
+      
     }
 }
